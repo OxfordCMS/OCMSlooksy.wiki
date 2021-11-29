@@ -495,3 +495,35 @@ The results from differential abundance analysis are visualized as a volcano plo
 The log2-fold change plot only show taxa that are significant (as set by p-value and fold-change cut-offs).
 
 ![Figure 25C. Log2-fold change.](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/diffabund7.png){width=100%}
+
+## Pairwise Feature Comparison {#FeatureCompare}
+This analysis module performs pair-wise feature analysis, where the correlation of a pair of features are assessed. Rather than using a correlation measure, like Spearman's correlation, the relationship between two features are assessed as a ratio. In other words, features are assessed based on how proportional they are to each other. The metric used is the proportionality index, rho (\u03C1), which ranges from -1 to 1. More extreme rho values indicate a stronger association.
+
+Proportionality is calculated on CLR-transformed counts. Please note that the CLR-transformation applied does not impute zeroes. Rather, all zero counts are replaced with 1, and then CLR-transformed. This is different than CLR-transformation performed by ALDEx2 applied elsewhere in the app, which imputes zero values from Monte-Carlo sampling of a Dirichlet distribution. Please take caution that spurious correlations may occur with zero counts if your dataset is sparse (high proportion of zeros).
+
+The proportionality analysis may take several minutes, particularly for data sets with a large number of features (>1000).
+
+Once rho values have been calculated, a false discovery rate (FDR) table is displayed to help you choose an appropriate rho cut-off. This table shows the FDR expected at different rho cut-offs. Typically, you want to limit your FDR to less than 0.05. Empirically, for 16S, rho of 0.6 is a good starting place. We can see in our example below that at rho > |0.65| we can expect a FDR of 0.01.
+
+![Figure 26. FDR table for choosing a rho cut-off](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshot/propr1.png){width=100%}
+
+In addition to the FDR table, a summary of rho values is shown in the form of a histogram is given to help you limit the number of features pairs to visualize. You can choose to show features inside the range (weak associations) or outside the range (strong associations).
+
+![Figure 27A. Summary of rho values](screenshots/propr2.png){width=100%}
+
+After you click "Show feature pairs" summary of the selected features are shown: a histogram to display of the distribution of feature-pair relationships and the quartile breakdown of the rho distribution.
+
+![Figure 27B. Summary of filtered rho values](screenshots/propr3.png){width=100%}
+
+A proportionality matrix displays those feature pairs, with options to adjusted the linkage and distance methods that determine how features are clustered.
+
+![Figure 28. Proportionality matrix](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/propr4.png){width=100%}
+![](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/propr5.png){width=100%}
+
+You can also visualize specific feature pairs by selecting them from a searchable table. Selected features are shown as their CLR-transformed counts either as a feature pair, with one feature 1 on the x-axis and feature 2 on the y-axis, or the feature pair is shown according to an experiment variable.
+
+![Figure 29. Searchable table to select feature pairs to visualize](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/propr6.png){width=100%}
+
+![Figure 30A. Selected feature pairs shown relative to each other](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/propr7.png){width=100%}
+
+![Figure 30B. Selected feature pairs within contect of experiment variable](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/propr8.png){width=100%}
