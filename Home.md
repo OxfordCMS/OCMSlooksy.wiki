@@ -232,7 +232,7 @@ This step allows you to specify which samples will be used in all subsequent ana
 
 Filtering samples is not mandatory, and you can choose to continue analysis with all samples by choosing "Use all samples" and clicking the "Filter samples" button. Otherwise, you can filter samples by choosing "Include select samples" or "Exclude select samples," which ever is more convenient. This brings up a table from which individual samples can be selected, or you can select a block of samples by clicking the first sample then holding down `shift` while clicking the last sample. You can also use the column filters or the search bar in the top right corner to customize which samples are shown in the table. When the desired samples have selected, click the "Filter sample" button.
 
-You can always use the <img src="img/undo-alt-solid.svg" width="15" height="15> button to reset your selection and clear any previous filtering applied.
+You can always use the <img src="img/undo-alt-solid.svg" width="15" height="15"> button to reset your selection and clear any previous filtering applied.
 
 # Analysis Modules
 Individual analyses are organized in the "Analysis Modules" drop down menu.
@@ -247,7 +247,7 @@ These analysis modules are all performed independently from one another, and the
 
 ## Common Data Processing Steps
 ### Aggregate Features
-This step allows you to aggregate counts at a given taxonomic level. Choosing to aggregate counts by `featureID` is equivalent to not applying any aggregation. You can always use the `r shiny::icon('undo-alt')` button to reset the aggregation.
+This step allows you to aggregate counts at a given taxonomic level. Choosing to aggregate counts by `featureID` is equivalent to not applying any aggregation. You can always use the <img src="img/undo-alt-solid.svg" width="15" height="15"> button to reset the aggregation.
 
 ![Figure 6A. Aggregate counts](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/aggregatefeat1.png)
 Once read counts have been aggregated, the taxonomy table is updated such that taxa beyond the level of aggregation are set to `NA`. Furthermore, the `n_collapse` column summarizes the number of features that were aggregated together. A preview of the aggregated taxonomy table and count table becomes available once aggregation is complete.
@@ -272,7 +272,7 @@ The prevalence threshold indicates the minimum number of samples in which the fe
 
 The default values are good starting places, but filter thresholds should always be set on a case-by-base basis. A histogram of each metric (prevalence, read count, percent sample, percent of data set) is available on the right side to help inform your decision.
 
-Once the threshold parameters have been set, click the "Filter features" button to apply the changes. You can use the `r shiny::icon('undo-alt')` button to clear previous filtering attempts.
+Once the threshold parameters have been set, click the "Filter features" button to apply the changes. You can use the <img src="img/undo-alt-solid.svg" width="15" height="15"> button to clear previous filtering attempts.
 
 ![Figure 8A. Filter features](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/filterfeature2.png)
 
