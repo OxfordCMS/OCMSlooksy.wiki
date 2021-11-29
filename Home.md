@@ -365,12 +365,12 @@ Once a transformation method has been applied, a table of the normalized/transfo
 ### Sample Dissimilarity
 This analysis measures pairwise sample dissimilarity by Bray-Curtis distance. This analysis is only available with percent abundance transformation.
 
-![Figure 15A. Sample dissimilarity on pairwise samples](screenshots/sampledissimilarity1.png)
+![Figure 15A. Sample dissimilarity on pairwise samples](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/sampledissimilarity1.png)
 Sample dissimilarities can also be calculated within sample groups by selecting a metadata variable in the "Compare Sample Groups" parameter. If the selected variable only has one group, then sample dissimilarity is measured for every sample against all other samples. At the same time, you can assess dissimilarity on subsets of the sample by setting the "panel by" parameter.
 
 In the example below, we've compare treatment groups for each host genotype. You can see that the within-group sample dissimilarity of DSS-treated mice is not statistically different than that of the control treatment, and the same trend is observed in both genotypes.
 
-![Figure 15B. Comparing within-group sample dissimilarity across treatment groups, for different genotypes, with statistical testing. Calculated at the genus level.](screenshots/sampledissimilarity2.png)
+![Figure 15B. Comparing within-group sample dissimilarity across treatment groups, for different genotypes, with statistical testing. Calculated at the genus level.](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/sampledissimilarity2.png)
 
 As usual, the calculated Bray-Curtis dissimilarity values are displayed in a downloadable table.
 
@@ -509,11 +509,11 @@ Once rho values have been calculated, a false discovery rate (FDR) table is disp
 
 In addition to the FDR table, a summary of rho values is shown in the form of a histogram is given to help you limit the number of features pairs to visualize. You can choose to show features inside the range (weak associations) or outside the range (strong associations).
 
-![Figure 27A. Summary of rho values](screenshots/propr2.png)
+![Figure 27A. Summary of rho values](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/propr2.png)
 
 After you click "Show feature pairs" summary of the selected features are shown: a histogram to display of the distribution of feature-pair relationships and the quartile breakdown of the rho distribution.
 
-![Figure 27B. Summary of filtered rho values](screenshots/propr3.png)
+![Figure 27B. Summary of filtered rho values](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/propr3.png)
 
 A proportionality matrix displays those feature pairs, with options to adjusted the linkage and distance methods that determine how features are clustered.
 
