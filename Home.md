@@ -183,7 +183,7 @@ Descriptions of each tool in the tool bar in Figure 2C can be found [on the plot
 
 
 ### Downloading Figures
-All plots have a save icon (![save icon](img/save-solid.svg)) that contains a drop-down menu of the different ways the plot can be downloaded.
+All plots have a save icon (<img src="img/save-solid.svg" width="20" height="20">) that contains a drop-down menu of the different ways the plot can be downloaded.
 
 ![Figure 2B. Saving plots](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/saveplot.png)
 
