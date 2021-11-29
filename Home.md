@@ -183,7 +183,7 @@ Descriptions of each tool in the tool bar in Figure 2C can be found [on the plot
 
 
 ### Downloading Figures
-All plots have a save icon (![save icon](img/sve-solid.svg)) that contains a drop-down menu of the different ways the plot can be downloaded.
+All plots have a save icon (![save icon](img/save-solid.svg)) that contains a drop-down menu of the different ways the plot can be downloaded.
 
 ![Figure 2B. Saving plots](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/saveplot.png)
 
@@ -219,3 +219,9 @@ Click 'Browse' to select the database file and metadata file from your computer.
 Once the uploaded data is validated, previews of the metadata, count data, and taxonomy data will become available in the side bar.
 
 ![Figure 4B. Import Data](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/import2.png){width=100%}
+
+# QC Report {#QCReport}
+
+If ocms_16s pipeline was used to process your reads, a quality control report will be available. This report outlines all the processing steps that were applied to the raw sequence data and summarizes the pipeline parameters applied throughout.
+
+![Figure 5. QC report](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/QCreport.png){width=100%}
