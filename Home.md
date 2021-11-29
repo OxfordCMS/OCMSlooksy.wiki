@@ -183,7 +183,7 @@ Descriptions of each tool in the tool bar in Figure 2C can be found [on the plot
 
 
 ### Downloading Figures
-All plots have a save icon (<img src="img/save-solid.svg" width="20" height="20">) that contains a drop-down menu of the different ways the plot can be downloaded.
+All plots have a save icon (<img src="img/save-solid.svg" width="15" height="15">) that contains a drop-down menu of the different ways the plot can be downloaded.
 
 ![Figure 2B. Saving plots](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/saveplot.png)
 
@@ -225,3 +225,11 @@ Once the uploaded data is validated, previews of the metadata, count data, and t
 If ocms_16s pipeline was used to process your reads, a quality control report will be available. This report outlines all the processing steps that were applied to the raw sequence data and summarizes the pipeline parameters applied throughout.
 
 ![Figure 5. QC report](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/QCreport.png){width=100%}
+
+# Filter Samples {#FilterSample}
+
+This step allows you to specify which samples will be used in all subsequent analysis modules. Broadly, you may want to drop samples for one of two reasons. One reason is that the QC report revealed that some of the samples did not sequence successfully (you got reads, but they were filtered out during sequence processing or most of the sequences in that sample failed to be classified). Another reason to filter samples is because the research question to be pursued in downstream analysis is only applicable to a subset of samples.
+
+Filtering samples is not mandatory, and you can choose to continue analysis with all samples by choosing "Use all samples" and clicking the "Filter samples" button. Otherwise, you can filter samples by choosing "Include select samples" or "Exclude select samples," which ever is more convenient. This brings up a table from which individual samples can be selected, or you can select a block of samples by clicking the first sample then holding down `shift` while clicking the last sample. You can also use the column filters or the search bar in the top right corner to customize which samples are shown in the table. When the desired samples have selected, click the "Filter sample" button.
+
+You can always use the <img src="img/udo-alt-solid.svg" width="15" height="15> button to reset your selection and clear any previous filtering applied.
