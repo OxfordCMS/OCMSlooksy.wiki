@@ -249,7 +249,7 @@ These analysis modules are all performed independently from one another, and the
 ### Aggregate Features {#aggregate_feature}
 This step allows you to aggregate counts at a given taxonomic level. Choosing to aggregate counts by `featureID` is equivalent to not applying any aggregation. You can always use the `r shiny::icon('undo-alt')` button to reset the aggregation.
 
-![Figure 6A. Aggregate counts](screenshots/aggregatefeat1.png){width=100%}
+![Figure 6A. Aggregate counts](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/aggregatefeat1.png){width=100%}
 Once read counts have been aggregated, the taxonomy table is updated such that taxa beyond the level of aggregation are set to `NA`. Furthermore, the `n_collapse` column summarizes the number of features that were aggregated together. A preview of the aggregated taxonomy table and count table becomes available once aggregation is complete.
 
 ![Figure 6B. Updated taxonomy table](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/aggregatefeat2.png){width=100%}
@@ -291,3 +291,28 @@ The second reason is if you want to perform specific analysis on a particular su
 ![Figure 9. Filter features by selection](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/filterfeature5.png){width=100%}
 
 Another example of performing analysis on a subset of features is to perform downstream analysis on a specific taxonomic group. Such as creating a microbiome profile of only features in the phylum Actinobacteria. You can select all features that are not part of the phylum Actinobacteria, using the column filters to control which rows are shown in the table. Then opt to show the microbiome profile at the genus level. More details on the Microbiome Profile module below.
+
+## Microbiome Profile {#MicrobiomeProfile}
+Visualizing the microbiome profiles of samples or groups of samples is done in the Microbiome Profile analysis task. [Aggregate Features](#aggregate_feature) and [Filter Features](#filter_feature) are required data processing steps before you can move on to create microbiome profiles or visualize profile sparsity.
+
+![Figure 10A. Microbiome profile analysis](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/microbiomeprofile1.png){width=100%}
+
+Next, set the plot parameters and click "Apply changes" to show/update the plot. To view the microbiome profiles on a per-sample basis, set the `x-axis` to "sampleID." Setting the x-axis on a group of samples will show the mean abundance. The `panel_by` parameter allows you to visualize samples/sample groups in separate panels. You have the option to show profiles as relative abundance profiles or as read count abundances using the `y-axis` parameter. Lastly, you can select the taxonomic level used for visualization with `taxonomic level`. Note the taxonomy levels available for visualization is limited by the level used to aggregate features in the data processing step (i.e. you cannot visualize at the ASV level if you aggregated at the genus level).
+
+![Figure 10B. Microbiome profile parameters](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/microbiomeprofile2.png){width=100%}
+
+Applying changes will update an abundance table and show interactive plot of the microbiome profiles.
+
+![Figure 11A. Abundance table](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/microbiomeprofile3.png){width=100%}
+![Figure 11B. Microbiome profile plot](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/microbiomeprofile4.png){width=100%}
+
+## Profile Sparsity
+Sparse microbiome profiles are commonly observed, particularly in the gut where diversity is high and microbiome members can be rare. In addition to being a descriptive characteristic of the microbiome profiles, sparsity also affects the performance of modelling methods used to identify differentially abundant taxa. The OCMSlooksy app is not currently equipped to apply different modelling methods to address model performance, such as inflated false positives due to high sparsity. Even so, Profile Sparsity provides two figures that illustrate how sparse your microbiome profiles are.
+
+The first is a histogram of the proportion of zeroes observed in a given sample. In Figure 11A, we see that most samples contain 45-75% zeroes, wiith only 1-3 samples in each bin. There are a group of samples that have a very high proportion (>90%) of zeroes; 1 sample with 92%, 5 samples with 93%, and 9 samples with 95% zeroes.
+
+![Figure 11A. Histogram of sample zero content](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/profilesparsity1.png){width=100%}
+
+The second is a presence/absence heatmap showing the presence or absence of a taxon in each sample. Taxonomy level is dictated by the taxonomy level used to aggregate features during the data preparation stage of the analysis task. Absent taxa are coded as 0 (purple) while prsent taxa are coded as 1 (yellow). This highlights the most prevalent taxa in the data set while revealing those that tend to be rare.
+
+![Figure 11B. Histogram of sample zero content](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/profilesparsity2.png){width=100%}
