@@ -1,7 +1,7 @@
 # Scope of OCMSlooksy
 OCMSlooksy is a RShiny app dedicated for exploration of 16S rRNA gene data in microbiome research. This app was made by the Oxford Centre for Microbiome Studies with the intention that collaborators can have a look-see at their microbiome data in an accessible and interactive way. The app does not process raw sequence data. Rather, it focuses on data analysis downstream of sequence processing pipelines, such as [Dada2](https://benjjneb.github.io/dada2/tutorial.html). In particular, OCMSlooksy is an extension of [OCMS_16S](https://ocms-16s.readthedocs.io/en/latest/), a 16S sequence processing pipeline that runs Dada2 as a [cgat-core](https://cgat-core.readthedocs.io/en/latest/) pipeline. OCMS 16S generates a SQLite database that is used as the input for OCMSlooksy. 16S data generated from other 16S sequence processing pipelines can still be analysed with OCMSlooksy, using the [`OCMSlooksy::create_db`](#preparing-input-data-prepareinput) function.
 
-[[https://github.com/OxfordCMS/OCMSlooksy/tree/main/vignettes/screenshots/workflow.png|alt=workflow]]
+[[https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/workflow.png|alt=workflow]]
 
 # Installing OCMSlooksy
 OCMSlooksy is an R package that contains the app and several helper functions that help prepare input files required for the app. The OCMSlooksy R package can be installed from the [OCMS github](https://github.com/OxfordCMS/OCMSlooksy) by running the following code in R:
@@ -53,7 +53,7 @@ create_db(counts = 'my_count_table.tsv',
 
  Example count table:
 
-![](vignettes/screenshots/examplecount.png)
+[[https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/examplecount.png|alt="example count"]]
 
  taxonomy table requirements:
 
@@ -69,14 +69,14 @@ create_db(counts = 'my_count_table.tsv',
 
 Example taxonomy table:
 
-![](vignettes/screenshots/exampletaxonomy.png)
+[[https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/exampletaxonomy.png|alt="example taxonomy"]]
 
 The count and taxonomy tables can be supplied as .tsv or .csv files by setting `fromfile = TRUE` (default). Alternatively, if count and taxonomy tables are already in R, set `fromfile = FALSE` and supply dataframes to the `counts` and `taxonomy` arguments, respectively.
 
 
 Example code to make database file from count and taxonomy tables already in R as `dataframe`'s
 
-![](vignettes/screenshots/exampledataframe.png)
+[[https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/exampledataframe.png|alt="example dataframe"]]
 
 ```{r example-createdb3, echo=TRUE, eval=FALSE}
 # not run
@@ -97,7 +97,7 @@ The second input file required by OCMSlooksy is a metadata file that contains sa
 
 Example metadata file:
 
-![](vignettes/screenshots/examplemetadata.png)
+[[https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/examplemetadata.png|alt="example metadata"]]
 
 Metadata files can be manually created in a spreadsheet and saved as a .csv or .tsv file. Alternatively, the `metfile_init` function initiates a metadata file from the database file or a tab-delimited count table file. This function reads your database file and creates a bare-bones metadata file that you can add to.
 
@@ -144,4 +144,4 @@ OCMSlooksy::run_app()
 
 The app will launch in your browser (you don't need internet access to run the app) so you may have change your browser settings to allow pop-up windows if pop-ups are disabled.
 
-![](vignettes/screenshots/intro.png)
+[[https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/intro.png|alt=intro]]
