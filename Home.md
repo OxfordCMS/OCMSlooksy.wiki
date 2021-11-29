@@ -163,7 +163,7 @@ All figures in the app are interactive. Some tips on interacting with figures ar
 
 Plots are made interactive using `plotly`. As such, there are plot interaction tools that appear in the top right corner of a plot when you over over it. You can toggle the different tools on/off to take advantage of their functionality. 
 
-[[https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/interactiveplots.png]]
+![Figure 2A. Interactive plots](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/interactiveplots.png)
 
 Descriptions of each tool in the tool bar in Figure 2C can be found [on the plotly website](https://plotly.com/chart-studio-help/getting-to-know-the-plotly-modebar/). Briefly, in order from left to right:
 
@@ -185,7 +185,7 @@ Descriptions of each tool in the tool bar in Figure 2C can be found [on the plot
 ### Downloading Figures
 All plots have a save icon (`r shiny::icon('save')`) that contains a drop-down menu of the different ways the plot can be downloaded.
 
-[[https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/saveplot.png]]
+![Figure 2B. Saving plots](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/saveplot.png)
 
 * "Original plot" downloads the static figure as a .png file. Note this defaults to 5in x 7in so large figures may looked squished
 * "Interactive plot" downloads the interactive figure as a .html file.
@@ -207,3 +207,15 @@ All tables shown in the app are downloadable via the "copy" and "csv" buttons in
 
 ## Downloading reports
 Each analysis module produces a report in the form of a downloadable pdf or html file. The report will include parameters applied in the analysis and tables and figures generated in the task.
+
+# Import Data
+
+Details on data files to upload and their required formatting are provided in the [Preparing Input Data](#PrepareInput) section.
+
+Click 'Browse' to select the database file and metadata file from your computer. Once data has been uploaded, click the 'Launch Dataset' button. Alternatively, you can use the example dataset that accompanies the app.
+
+![Figure 4A. Import Data](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/import1.png){width=100%}
+
+Once the uploaded data is validated, previews of the metadata, count data, and taxonomy data will become available in the side bar.
+
+![Figure 4B. Import Data](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/import2.png){width=100%}
