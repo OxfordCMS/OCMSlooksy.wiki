@@ -145,3 +145,65 @@ OCMSlooksy::run_app()
 The app will launch in your browser (you don't need internet access to run the app) so you may have change your browser settings to allow pop-up windows if pop-ups are disabled.
 
 [[https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/intro.png|alt=intro]]
+
+# Navigating the OCMSlooksy app
+
+## Data Preparation and Analysis Modules
+Different types of data analysis are organized into "analysis modules" to reflect the type of analysis being conducted. Once your data set is uploaded, you can work your way through the tabs laid out horizontally across the top. If your data set was processed with OCMS 16S, the sequence processing steps applied in the pipeline is summarized in the [QC Report](#QCReport) tab. 
+
+Next, you must select the samples you would like to analyze in the [Filter Samples](#FilterSample) tab before proceeding with the analysis modules. Analysis modules are listed in a dropdown menu from the [Analysis Module](#AnalysisModule) tab. Modules typically include several data preparation steps that are necessary to prepare your data for the analyses conducted in a given module. A data module may contain one or several different analyses. Data preparation steps are listed in the side bar on the left hand side of the screen, and you progress through the steps in a top-down order. Once data preparation has been completed, the analyses within a module can be completed in any order.
+
+## Interactive Plots
+All figures in the app are interactive. Some tips on interacting with figures are:
+
+* hover over data points to see the data values
+* zoom in to a figure section by clicking and dragging over that portion of the figure
+* double click a legend item to only show that item on the plot/hide all other items on the plot; single click hidden items to add the to the plot
+* single click a legend item to hide one item at a time; single click a hidden legend item to unhide that item
+
+Plots are made interactive using `plotly`. As such, there are plot interaction tools that appear in the top right corner of a plot when you over over it. You can toggle the different tools on/off to take advantage of their functionality. 
+
+[[https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/interactiveplots.png]]
+
+Descriptions of each tool in the tool bar in Figure 2C can be found [on the plotly website](https://plotly.com/chart-studio-help/getting-to-know-the-plotly-modebar/). Briefly, in order from left to right:
+
+* downloads figure as displayed
+* select to zoom
+* pan across figure
+* rectangle select region
+* free-form select region
+* zoom in
+* zoom out
+* autoscale axes to zoom plot to include all viewable data
+* reset axes
+* toggle spike lines -- draws horizontal and vertical lines from cursor to axes
+* display data values when hovering over data point
+* displays data for all points with the same x-value
+* plotly logo links to plotly website
+
+
+### Downloading Figures
+All plots have a save icon (`r shiny::icon('save')`) that contains a drop-down menu of the different ways the plot can be downloaded.
+
+[[https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/saveplot.png]]
+
+* "Original plot" downloads the static figure as a .png file. Note this defaults to 5in x 7in so large figures may looked squished
+* "Interactive plot" downloads the interactive figure as a .html file.
+* "Plot data" downloads the data used to generate the plot as a .csv file. This may be useful if you wish to recreate the plot yourself in R or using other software.
+* "RDS" downloads the plot as an R object in the form of an .RDS file. In most cases, this is a `ggplot` object, while heatmaps are saved as an object of class `heatmapr` from the R package `heatmaply`. This is is useful if you wish to modify the plot in R.
+* "All" downloads "Original plot," "Interactive Plot," "Plot data," and "RDS" in a .zip file.
+
+Note: Given constraints with the `heatmaply` package used to generate interactive heatmaps, you cannot download heatmaps shown in the app as static figures. You can, however, take advantage of the `plotly` functions that appear in the top right corner when you hover over a figure. More details on this in the ["Interactive Plots"](#interactiveplots) section.
+
+## Interactive Tables
+Most tables in the app are interactive such that they are searchable. A search bar in the top right corner of each table. This allows you to search the entire contents of the table. Some tables have search bars under each column, which allows you to search the table by columns values. Tables are paginated, showing the number of total entries (bottom left corner) and number of pages in the table (bottom right corner). You can control the number of rows to show on each page the "show entries" drop-down list in the top left corner of the table.
+
+Some tables allow you to select rows. In those cases, you can select multiple consecutive rows at once by clicking the first row, hold down shift, then click the last row. You can deselect any row by clicking on the selected row. 
+
+![Figure 3. Saving and interacting with tables](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/savetable.png)
+
+### Downloading Tables
+All tables shown in the app are downloadable via the "copy" and "csv" buttons in the top left corner of the table. The "copy" button copies the entire table to your clipboard, while the "csv" button allows you to save to your computer. 
+
+## Downloading reports
+Each analysis module produces a report in the form of a downloadable pdf or html file. The report will include parameters applied in the analysis and tables and figures generated in the task.
