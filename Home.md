@@ -232,4 +232,62 @@ This step allows you to specify which samples will be used in all subsequent ana
 
 Filtering samples is not mandatory, and you can choose to continue analysis with all samples by choosing "Use all samples" and clicking the "Filter samples" button. Otherwise, you can filter samples by choosing "Include select samples" or "Exclude select samples," which ever is more convenient. This brings up a table from which individual samples can be selected, or you can select a block of samples by clicking the first sample then holding down `shift` while clicking the last sample. You can also use the column filters or the search bar in the top right corner to customize which samples are shown in the table. When the desired samples have selected, click the "Filter sample" button.
 
-You can always use the <img src="img/udo-alt-solid.svg" width="15" height="15> button to reset your selection and clear any previous filtering applied.
+You can always use the <img src="img/undo-alt-solid.svg" width="15" height="15> button to reset your selection and clear any previous filtering applied.
+
+# Analysis Modules {#AnalysisModule}
+Individual analyses are organized in the "Analysis Modules" drop down menu.
+
+* [Microbiome Profile](#MicrobiomeProfile)
+* [Alpha-Diversity](#AlphaDiversity)
+* [Beta-Diversity](#BetaDiversity)
+* [Differential-Abundance](#DiffAbund)
+* [Pairwise Feature Comparison](#FeatureCompare)
+
+These analysis modules are all performed independently from one another, and they can be completed in any order. For the majority of the modules, the data will need to be processed before continuing with the analysis.
+
+## Common Data Processing Steps
+### Aggregate Features {#aggregate_feature}
+This step allows you to aggregate counts at a given taxonomic level. Choosing to aggregate counts by `featureID` is equivalent to not applying any aggregation. You can always use the `r shiny::icon('undo-alt')` button to reset the aggregation.
+
+![Figure 6A. Aggregate counts](screenshots/aggregatefeat1.png){width=100%}
+Once read counts have been aggregated, the taxonomy table is updated such that taxa beyond the level of aggregation are set to `NA`. Furthermore, the `n_collapse` column summarizes the number of features that were aggregated together. A preview of the aggregated taxonomy table and count table becomes available once aggregation is complete.
+
+![Figure 6B. Updated taxonomy table](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/aggregatefeat2.png){width=100%}
+
+### Filter Features {#filter_feature}
+Sequences processing would have removed sequences based on quality and minimum count threshold. This step filters features (ASVs or OTUs) using one of two methods. The first method is based on feature abundance and prevalence (the number of samples in which the feature reaches the abundance threshold). The second method is based on selection, where you can choose which features to omit from the analysis. The second method should only be applied in a special use-case, which is described below.
+
+![Figure 7. Filter features](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/filterfeature1.png){width=100%}
+
+#### Filter by abundance and prevalence
+Filtering features based on abundance and prevalence is an effect means of reducing the amount of noise in your data set. For example, features that are observed at a very low abundance and only in a few samples are likely to be spurious, thus can be omitted. On the other hand, features that have low abundances but are found in most samples are likely to be real signals.
+
+There are three ways you can set the abundance thresholds:
+
+1. Based on the number of reads in a sample (e.g. keep features at least 3 reads)
+2. Based on the relative abundance in a sample (e.g. keep features that make up at least 0.1% of a sample)
+3. Based on the relative abundance contribution to the whole data set (e.g. keep features that make up at least 0.001% of the entire data set.)
+
+The prevalence threshold indicates the minimum number of samples in which the feature meets the abundance threshold. The default is set to 5% of the number of samples in your data set.
+
+The default values are good starting places, but filter thresholds should always be set on a case-by-base basis. A histogram of each metric (prevalence, read count, percent sample, percent of data set) is available on the right side to help inform your decision.
+
+Once the threshold parameters have been set, click the "Filter features" button to apply the changes. You can use the `r shiny::icon('undo-alt')` button to clear previous filtering attempts.
+
+![Figure 8A. Filter features](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/filterfeature2.png){width=100%}
+
+It's recommended that you take an iterative approach to finding the filter parameters that best suit your data. To help you evaluate the effectiveness of the filter, we generate a scatter plot summarizing the features according read count abundance and prevalence, highlighting features that were filtered out. The scatter plot is shown in "Aggregated view" and "Expanded view" where the former shows one point per feature and the y-axis refers to the mean read count. The latter, expanded view, shows the feature read counts for every sample. Given the large number of data points, the expanded view may take a few minutes to render if you have a large data set (>100 samples)
+
+Finally, the filtered results are described in the right panel. Notice that the app applies a secondary check for empty samples or features after the filtering has been completed. Empty samples and features are automatically removed from the data set. Finally, a preview of the filtered data is shown in a table.
+
+![Figure 8B. Evaluting effectiveness of filter.](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/filterfeature3.png){width=100%}
+![Figure 8C. Preview filtered features](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/filterfeature4.png){width=100%}
+
+#### Filter by selection
+Just like filtering samples by selection, you can select which features you want to omit. There are two specific use-cases for when you would want to selectively filter features. The first, is to drop features that have been identified as contaminants in preliminary analysis. The app currently does not include a feature to detect and address contaminants (such as using [Decontam](https://www.bioconductor.org/packages/release/bioc/html/decontam.html)), so any analysis for kit contamination would have to be done outside of OCMSlooksy.
+
+The second reason is if you want to perform specific analysis on a particular subset of features. For example, it may be desirable to omit features that are unclassified at the Kingdom of Phylum level. These features are not biologically informative. As such, you may want to filter out any features that are unclassified at high taxonomic levels.
+
+![Figure 9. Filter features by selection](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/filterfeature5.png){width=100%}
+
+Another example of performing analysis on a subset of features is to perform downstream analysis on a specific taxonomic group. Such as creating a microbiome profile of only features in the phylum Actinobacteria. You can select all features that are not part of the phylum Actinobacteria, using the column filters to control which rows are shown in the table. Then opt to show the microbiome profile at the genus level. More details on the Microbiome Profile module below.
