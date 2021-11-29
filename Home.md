@@ -144,7 +144,7 @@ OCMSlooksy::run_app()
 
 The app will launch in your browser (you don't need internet access to run the app) so you may have change your browser settings to allow pop-up windows if pop-ups are disabled.
 
-[[https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/intro.png|alt=intro]]
+![Figure 1. Intro](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/intro.png)
 
 # Navigating the OCMSlooksy app
 
@@ -183,7 +183,7 @@ Descriptions of each tool in the tool bar in Figure 2C can be found [on the plot
 
 
 ### Downloading Figures
-All plots have a save icon (`r shiny::icon('save')`) that contains a drop-down menu of the different ways the plot can be downloaded.
+All plots have a save icon (![save icon](img/sve-solid.svg)) that contains a drop-down menu of the different ways the plot can be downloaded.
 
 ![Figure 2B. Saving plots](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/saveplot.png)
 
