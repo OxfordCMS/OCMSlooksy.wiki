@@ -316,3 +316,182 @@ The first is a histogram of the proportion of zeroes observed in a given sample.
 The second is a presence/absence heatmap showing the presence or absence of a taxon in each sample. Taxonomy level is dictated by the taxonomy level used to aggregate features during the data preparation stage of the analysis task. Absent taxa are coded as 0 (purple) while prsent taxa are coded as 1 (yellow). This highlights the most prevalent taxa in the data set while revealing those that tend to be rare.
 
 ![Figure 11B. Histogram of sample zero content](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/profilesparsity2.png){width=100%}
+
+## Alpha-Diversity {#AlphaDiversity}
+Alpha-diversity assesses diversity on a per-sample basis. As such, you can compare samples, or group of samples, based on their alpha-diversity. Four different alpha-diversity metrics are calculated, plus the richness and evenness of each sample. The alpha-diversity metrics were calculated as described in [Jost 2006](https://doi.org/10.1111/j.2006.0030-1299.14714.x) where the different indices are described alongside their nuances and applications. In short, Shannon and Simpson are entropy measures that refer to uncertainty associated with predicting the observed proportional abundances. In other words, how well can you predict the identity of species selected at random. Shannon's D and Inverse Simpson are measures of diversity that reflect the number of species observed weighted by their proportional abundances. Both are derived from their respective entropy measures. The diversity metrics used in this analysis module are calculated as follows:
+
+*Shannon Index: `vegan::diversity(index="shannon")`
+*Shannon's D Index: `exp(Shannon Index)`
+*Simpson Index: `vegan::diversity(index="simpson")`
+*Inverse Simpson Index: `vegan::diversity(index="invsimpson")`
+*Richness: `vegan::specnumber()`
+*Evenness: `Shannon Index/ log(Richness)`
+
+All six alpha-diversity measures are calculated and displayed in a table
+
+![Figure 12A. Alpha-diversity table.](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/alphadiversity1.png){width=100%}
+
+The alpha-diversity measures are also displayed in graphical form. By default, only evenness, richness and Shannon's D are shown, though others can be selected. The measures can be displayed on a per-sample basis (default) or you can compare groups of samples.
+
+![Figure 12B. Plotting alpha-diversity](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/alphadiversity2.png){width=100%}
+
+When the groups being compared has enough samples (more than two samples), either a Wilcoxon t-test (comparing two groups) or a Kruskal-Wallis test (comparing more than 2 groups) will be performed, with Benjimani-Hochberg correction for multiple testing applied.
+
+![Figure 12C. Comparing alpha-diversity across sample groups.](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/alphadiversity3.png){width=100%}
+
+
+## Beta-Diversity {#BetaDiversity}
+Beta-diversity describes the microbial ecosystem across samples (as opposed to alpha-diversity which is calculated within one sample at a time). There are several analysis methods and data visualization tools that characterize the beta-diversity of a given set of samples. Within this analysis task, there are four analyses available: Sample Dissimilarity, Principal Coordinate Analysis (PCoA), Principal Component Analysis (PCA), and Permutational Multivariate Analysis of Variance (PERMANOVA). The selection of analyses available to you depends on how the read counts are transformed during the data preparation step.
+
+![Figure 13. Beta-diversity analyses.](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/betadiversity1.png){width=100%}
+
+### Read Count Transformation
+In addition to Aggregate Features and Filter Features, one of the data preparation steps in beta-diversity analysis is normalizing and transforming the read counts. In general normalization refers adjusting for differences in read depth across samples and transformation addresses the compositional nature of sequence counts. Three different methods of normalization/transformation are available:
+
+* centre log-ratio (CLR)
+* log10 of percent abundance
+* percent abundance
+
+**Centre log-ratio** is considered both a normalization and transformation step. CLR transformation is performed using [`ALDeX2::aldex.clr()`](https://www.bioconductor.org/packages/devel/bioc/manuals/ALDEx2/man/ALDEx2.pdf) on read counts. It should be noted that his step uses a probability-based method to impute zeroes before performing CLR transformation. As such, if your dataset is sparse (has a lot of zeroes) this type of transformation may not be appropriate.
+
+**log10 of percent abundance.** Read counts are normalized by convert to relative abundance of a sample (ranges 0-1), then subjected to `log10` transformation.
+
+**percent abundance** Read counts are normalized to relative abundance (ranges 0-1). No transformation is performed. As such, PCA is not permissible under this method. At the same time, Sample Dissimilarity, which measure Bray-Curtis distances between two samples in a pair-wise manner, is only available with this option.
+
+Once a transformation method has been applied, a table of the normalized/transformed values will be available.
+
+![Figure 14. Preview of log10(percent abundance) transformed counts.](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/transformCount.png){width=100%}
+
+### Sample Dissimilarity
+This analysis measures pairwise sample dissimilarity by Bray-Curtis distance. This analysis is only available with percent abundance transformation.
+
+![Figure 15A. Sample dissimilarity on pairwise samples](screenshots/sampledissimilarity1.png){width=100%}
+Sample dissimilarities can also be calculated within sample groups by selecting a metadata variable in the "Compare Sample Groups" parameter. If the selected variable only has one group, then sample dissimilarity is measured for every sample against all other samples. At the same time, you can assess dissimilarity on subsets of the sample by setting the "panel by" parameter.
+
+In the example below, we've compare treatment groups for each host genotype. You can see that the within-group sample dissimilarity of DSS-treated mice is not statistically different than that of the control treatment, and the same trend is observed in both genotypes.
+
+![Figure 15B. Comparing within-group sample dissimilarity across treatment groups, for different genotypes, with statistical testing. Calculated at the genus level.](screenshots/sampledissimilarity2.png){width=100%}
+
+As usual, the calculated Bray-Curtis dissimilarity values are displayed in a downloadable table.
+
+![Figure 15C. Bray-Curtis dissimilarity values in downloadable table.](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/sampledissimilarity3.png){width=100%}
+
+### PCoA
+PCoA is a supervised multivariate analysis that depicts sample similarity by calcualting sample distances. Various methods of calculating sample distances are available (manhattan, euclidian, and canberra), though if samples have been normalized to percent abundance in the "Read Count Transformation" step during data preparation, only Bray-Curtis distance distance is available.
+
+To start the PCoA, select the desired distance metric and click "Calculate"
+
+![Figure 16A. PCoA distance methods](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/betadiv-pcoa1.png){width=100%}
+
+Sample distance matrix is provided as a table.
+![Figure 16B. Sample distances](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/betadiv-pcoa2.png){width=100%}
+
+The percent variance explained by each principal coordinate (PC) axis is provided in the PCoA Summary. PC1 explains the most variance, with each subsequent PC accounting for smaller additional percent variance. The cumulative explained variance of the PCs are also shown in the summary. In general, during data exploration, it is a good idea to view the PCs up to 80% cumulative explained variance. Though usually just the first two PCs are presented.
+
+![Figure 16C. PCoA summary](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/betadiv-pcoa3.png){width=100%}
+
+The PCoA plot is customizable in terms of setting the colour and labelling scheme of the data points. By default, the PCoA displays the first two PCs as they capture the most sample variance, but this is customizable with the PC axis drop-down menu.
+
+![Figure 16D. Customizing the PCoA plot](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/betadiv-pcoa4.png){width=100%}
+
+Colour, shape, size, and transparency of data points and point labels are extra plot aesthetics you can use to customize the PCoA plot.
+
+To show 95% confidence intervals around sample groups, set the variable of interest as the point colour and have the "Show clusters" tick box checked. The confidence interval and underlying distribution assumption of the confidence interval affect the how the confidence interval is determined. Additionally, the linetype used to draw the ellipse can be customized (solid line, dashed line etc.)
+
+![Figure 16E. Example of customized PCoA plot](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/betadiv-pcoa5.png){width=100%}
+
+Sometimes, it may be convenient to find out more about a specific sample in the PCoA besides the colour and label annotations. You can select samples on the PCoA plot using the rectangle or lasso selection tool (icons appear when you hover over the top right corner of the interactive plot). The metadata of the selected samples will be shown below the PCoA plot.
+
+In our example below, neither genotype nor treatment group explains the cluster of samples on the right. We highlight those samples, and the metadata table shows that those samples all have "seq_success" of "False". This tells us that those samples are likely outliers in the dataset for technical reasons and can be excluded from the analysis (using the [Filter Samples](#FilterSample) step).
+
+![Figure 16F. Interacting with PCoA plot](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/betadiv-pcoa6.png){width=100%}
+
+### PCA
+Principal component analysis is a non-supervised multivariate analysis that depicts samples (scores) in a projected space that reflects the variance explained along each principal component, as well as the features (loadings) that contribute to relative sample associations.
+
+Since features tend to span several orders of magnitude, three scaling options are provided to handle how features of different magnitudes are weighted:
+
+* **no scaling applied** -- it can be informative to view PCA with unscaled features to see if the samples can be differentiated by the most predominant features.
+* **unit variance scaling** -- scales features so they all have the same mean and standard deviation, thus all features are weighted equally. This is the default choice as it is standard practice in microbiome data analysis.
+* **pareto scaling** -- adjusted weighting of extreme values (e.g. very high or very low) such that they are more moderate so all features are on the same order of magnitude. This option if only available when no transformation has been applied.
+* **vast scaling** -- placing greater weighting on features that are stable, assuming that highly variable measures are unreliably noisy.
+
+![Figure 17. Scaling parameters in PCA](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/betadiv-pca1.png){width=100%}
+Once the PCA has been "calculated" a summary of the PCA is provided, showing the proportion of variance explained along each principal component and the cumulative variance explained.
+
+![Figure 18. Summary of PCA](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/betadiv-pca2.png){width=100%}
+Three plotting options are provided for visualizing PCA:
+
+* Score plot -- only shows samples
+* Loading plot -- only shows features
+* Biplot -- score and loadings are scaled such that they are overlaid.
+
+Even though the three plots reflect the same underlying PCA, the score and loading plot are provided individually so data points can be highlighted, and corresponding metadata displayed in a table below the score/loading plot. To de-select data points, double-click on the plot area.
+
+Plotting parameters allow you to adjust the colour of data points and their label. Be default, no colour or labelling are assigned, but you can select a variable to colour/label the data points by. The size and transparency of data points/labels can also be customized. Finally, ellipses showing a confidence interval can be applied to scores. Confidence intervals are drawn around the sample groupings defined by sample colours.
+
+#### Score plot
+![Figure 19. Score plot and corresponding plotting parameters](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/betadiv-pca3.png){width=100%}
+
+#### Loading plot
+![Figure 20A. Loading plot and corresponding plotting parameters](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/betadiv-pca4.png){width=100%}
+
+![Figure 20B. Selecting samples in loading plot to metadata corresponding to selected data points](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/betadiv-pca5.png){width=100%}
+
+#### Biplot
+![Figure 21A. Biplot parameters](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/betadiv-pca6.png){width=100%}
+
+![Figure 21B. PCA Biplot](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/betadiv-pca7.png){width=100%}
+
+### PERMANOVA
+Permuntational multivariate analysis of variance is a statistical test that partitions total variation in response to one or more factors. Variance is attributed based on a dissimilarity measure and is similar to that standard ANOVA in that it uses amoung-group sum-of-squares and within-group sum-of-squares to partition total variance. This analysis uses the function [`vegan::adonis2()`]( "https://cran.r-project.org/web/packages/vegan/vegan.pdf") to perform the PERMANOVA.
+
+This analysis can be applied to complex experimental designs, modeling main effects, hierarchical structures, and experiment design blocks. You can build your model by dragging variables (obtained from the metadata table) into the box on the right side.
+
+![Figure 22A PERMANOVA building linear model based on experiment design](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/betadiv-permanova1.png){width=100%}
+
+The order of variables in the right-side box dictates the order by which the PERMANOVA will attribute sources of variation. Terms are tested sequentially such that the test will try to explain as much variance as possible to the first term, and the second term will be explained with the remaining unexplained variance.
+
+In the example below, the Treatment and Genotype variables are included in the PERMANOVA, with samples assessed using Bray-Curtis dissimilarity distance (because data was prepared with percent abundance normalization). We see in the PERMANOVA results that Treatment explains 9% of total variance (R2=0.09) while Genotype explains 1% of the remaining variance (R2=0.01), and there are 90% of unexplained variance in the model (Residual R2=0.896).
+
+Statistical significance of each term is also assessed, showing the F-statistic and corresponding p-value. In our example, neither terms are statistically significant (p < 0.05).
+
+![Figure 22B. PERMONOVA with two experiment factors.](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/betadiv-permanova2.png){width=100%}
+
+We could also assess the effect of Treatment in each Genotype independently by setting Genotype as the experiment design block using the "Stratify by" parameter.
+![Figure 22C. PERMANOVA stratified by experiment design block.](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/betadiv-permanova3.png){width=100%}
+
+Currently, the app does not allow for experiment designs that include interaction terms or evaluating terms as random effects.
+
+## Differential Abundance {#DiffAbund}
+
+The Differential Abundance analysis module uses the R package [`DESeq2`](https://bioconductor.org/packages/release/bioc/html/DESeq2.html) to identify features that are differentially abundant between two groups. DESeq2 normalises counts by dividing read count by the geometric mean of that taxon across all samples. Normalised counts are then transformed by `log2` . `DESeq2` assess differential abundance using negative binomial generalized linear models and tests model fit with the Wald test. Details on DESeq2 can be found in the [package vignette](https://www.bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.html).
+
+![Figure 23A. Differential Abundance wit DESeq2](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/diffabund1.png){width=100%}
+
+To get started, choose the experiment factor (e.g. observational variable) that you want to compare, then choose the two groups to compare. Groups must have at least two samples. In the example, we chose Treatment as the observational variable so we can compare samples in the DSS treatment group against samples in the water (control) group.
+
+Click "Compare Groups" to start the analysis. This may take a couple minutes, depending on how large your dataset is. Once the calculation is complete, a summary of the analysis is shown, as well as a table listing the fold change (log2FoldChange) between the two groups, the standard error of the fold change (lfcSE), test statistics, p-values, and adjusted p-values (adjusted using Benjimani-Hochberg method).
+
+![Figure 23B. Differential abundange results table.](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/diffabund2.png){width=100%}
+
+
+### Differential abundance with covariates and interaction term
+
+There is also an option to include a co-variate and whether or not the interaction between the two variables should be included in the analysis. For example, in addition to assessing Treatment, we can include Genotype as a second term in the model. Including two terms means that two contrasts will be assessed: control treatment (water) vs. DSS treatment, and wildtype genotype vs. MMP.9.KO genotype. Lastly, if we include the interaction between the two variates as a third term, a third contrast will be assessed: change in genotype (WT vs MPP.9.KO) vs change in treatment (water vs DSS). The notation of the interaction contrast is `GenotypeWT.Treatmentwater`
+
+![Figure 24A. Including co-variate and interaction term in DESeq analysis](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/diffabund3.png){width=100%}
+
+![Figure 24B. Model design of two-factor, two-level, with interaction term.](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/diffabund4.png){width=100%}
+
+### Visualizing differential abundance
+
+The results from differential abundance analysis are visualized as a volcano plot and as a dot plot of the log2-fold change. Significance and fold-change thresholds are set in the panel on the left. Data points on the volcano plot can be selected to show their abundance in each group. Abundance is shown as regularized log-transformed count. To clear your selection, double-click anywhere in the volcano plot area.
+
+![Figure 25A. Volcano plot and cut-off thresholds.](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/diffabund5.png){width=100%}
+
+![Figure 25B. Showing abundance of significant taxa.](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/diffabund6.png){width=100%}
+
+The log2-fold change plot only show taxa that are significant (as set by p-value and fold-change cut-offs).
+
+![Figure 25C. Log2-fold change.](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/diffabund7.png){width=100%}
