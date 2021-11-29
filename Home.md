@@ -78,7 +78,7 @@ Example code to make database file from count and taxonomy tables already in R a
 
 [[https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/exampledataframe.png|alt="example dataframe"]]
 
-```{r example-createdb3, echo=TRUE, eval=FALSE}
+```
 # not run
 create_db(counts = my_count_table,
           taxonomy = my_taxonomy_table,
@@ -149,9 +149,9 @@ The app will launch in your browser (you don't need internet access to run the a
 # Navigating the OCMSlooksy app
 
 ## Data Preparation and Analysis Modules
-Different types of data analysis are organized into "analysis modules" to reflect the type of analysis being conducted. Once your data set is uploaded, you can work your way through the tabs laid out horizontally across the top. If your data set was processed with OCMS 16S, the sequence processing steps applied in the pipeline is summarized in the [QC Report](#QCReport) tab. 
+Different types of data analysis are organized into "analysis modules" to reflect the type of analysis being conducted. Once your data set is uploaded, you can work your way through the tabs laid out horizontally across the top. If your data set was processed with OCMS 16S, the sequence processing steps applied in the pipeline is summarized in the [QC Report](#qc-report) tab. 
 
-Next, you must select the samples you would like to analyze in the [Filter Samples](#FilterSample) tab before proceeding with the analysis modules. Analysis modules are listed in a dropdown menu from the [Analysis Module](#AnalysisModule) tab. Modules typically include several data preparation steps that are necessary to prepare your data for the analyses conducted in a given module. A data module may contain one or several different analyses. Data preparation steps are listed in the side bar on the left hand side of the screen, and you progress through the steps in a top-down order. Once data preparation has been completed, the analyses within a module can be completed in any order.
+Next, you must select the samples you would like to analyze in the [Filter Samples](#filter-samples) tab before proceeding with the analysis modules. Analysis modules are listed in a dropdown menu from the [Analysis Module](#analysis-modules) tab. Modules typically include several data preparation steps that are necessary to prepare your data for the analyses conducted in a given module. A data module may contain one or several different analyses. Data preparation steps are listed in the side bar on the left hand side of the screen, and you progress through the steps in a top-down order. Once data preparation has been completed, the analyses within a module can be completed in any order.
 
 ## Interactive Plots
 All figures in the app are interactive. Some tips on interacting with figures are:
@@ -214,19 +214,19 @@ Details on data files to upload and their required formatting are provided in th
 
 Click 'Browse' to select the database file and metadata file from your computer. Once data has been uploaded, click the 'Launch Dataset' button. Alternatively, you can use the example dataset that accompanies the app.
 
-![Figure 4A. Import Data](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/import1.png){width=100%}
+![Figure 4A. Import Data](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/import1.png)
 
 Once the uploaded data is validated, previews of the metadata, count data, and taxonomy data will become available in the side bar.
 
-![Figure 4B. Import Data](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/import2.png){width=100%}
+![Figure 4B. Import Data](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/import2.png)
 
-# QC Report {#QCReport}
+# QC Report
 
 If ocms_16s pipeline was used to process your reads, a quality control report will be available. This report outlines all the processing steps that were applied to the raw sequence data and summarizes the pipeline parameters applied throughout.
 
-![Figure 5. QC report](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/QCreport.png){width=100%}
+![Figure 5. QC report](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/QCreport.png)
 
-# Filter Samples {#FilterSample}
+# Filter Samples
 
 This step allows you to specify which samples will be used in all subsequent analysis modules. Broadly, you may want to drop samples for one of two reasons. One reason is that the QC report revealed that some of the samples did not sequence successfully (you got reads, but they were filtered out during sequence processing or most of the sequences in that sample failed to be classified). Another reason to filter samples is because the research question to be pursued in downstream analysis is only applicable to a subset of samples.
 
@@ -234,30 +234,30 @@ Filtering samples is not mandatory, and you can choose to continue analysis with
 
 You can always use the <img src="img/undo-alt-solid.svg" width="15" height="15> button to reset your selection and clear any previous filtering applied.
 
-# Analysis Modules {#AnalysisModule}
+# Analysis Modules
 Individual analyses are organized in the "Analysis Modules" drop down menu.
 
-* [Microbiome Profile](#MicrobiomeProfile)
-* [Alpha-Diversity](#AlphaDiversity)
-* [Beta-Diversity](#BetaDiversity)
-* [Differential-Abundance](#DiffAbund)
-* [Pairwise Feature Comparison](#FeatureCompare)
+* [Microbiome Profile](#microbiome-profile)
+* [Alpha-Diversity](#alpha-diversity)
+* [Beta-Diversity](#beta-diversity)
+* [Differential-Abundance](#differential-abundance)
+* [Pairwise Feature Comparison](#pairwise-feature-comparison)
 
 These analysis modules are all performed independently from one another, and they can be completed in any order. For the majority of the modules, the data will need to be processed before continuing with the analysis.
 
 ## Common Data Processing Steps
-### Aggregate Features {#aggregate_feature}
+### Aggregate Features
 This step allows you to aggregate counts at a given taxonomic level. Choosing to aggregate counts by `featureID` is equivalent to not applying any aggregation. You can always use the `r shiny::icon('undo-alt')` button to reset the aggregation.
 
-![Figure 6A. Aggregate counts](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/aggregatefeat1.png){width=100%}
+![Figure 6A. Aggregate counts](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/aggregatefeat1.png)
 Once read counts have been aggregated, the taxonomy table is updated such that taxa beyond the level of aggregation are set to `NA`. Furthermore, the `n_collapse` column summarizes the number of features that were aggregated together. A preview of the aggregated taxonomy table and count table becomes available once aggregation is complete.
 
-![Figure 6B. Updated taxonomy table](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/aggregatefeat2.png){width=100%}
+![Figure 6B. Updated taxonomy table](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/aggregatefeat2.png)
 
-### Filter Features {#filter_feature}
+### Filter Features
 Sequences processing would have removed sequences based on quality and minimum count threshold. This step filters features (ASVs or OTUs) using one of two methods. The first method is based on feature abundance and prevalence (the number of samples in which the feature reaches the abundance threshold). The second method is based on selection, where you can choose which features to omit from the analysis. The second method should only be applied in a special use-case, which is described below.
 
-![Figure 7. Filter features](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/filterfeature1.png){width=100%}
+![Figure 7. Filter features](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/filterfeature1.png)
 
 #### Filter by abundance and prevalence
 Filtering features based on abundance and prevalence is an effect means of reducing the amount of noise in your data set. For example, features that are observed at a very low abundance and only in a few samples are likely to be spurious, thus can be omitted. On the other hand, features that have low abundances but are found in most samples are likely to be real signals.
@@ -274,50 +274,50 @@ The default values are good starting places, but filter thresholds should always
 
 Once the threshold parameters have been set, click the "Filter features" button to apply the changes. You can use the `r shiny::icon('undo-alt')` button to clear previous filtering attempts.
 
-![Figure 8A. Filter features](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/filterfeature2.png){width=100%}
+![Figure 8A. Filter features](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/filterfeature2.png)
 
 It's recommended that you take an iterative approach to finding the filter parameters that best suit your data. To help you evaluate the effectiveness of the filter, we generate a scatter plot summarizing the features according read count abundance and prevalence, highlighting features that were filtered out. The scatter plot is shown in "Aggregated view" and "Expanded view" where the former shows one point per feature and the y-axis refers to the mean read count. The latter, expanded view, shows the feature read counts for every sample. Given the large number of data points, the expanded view may take a few minutes to render if you have a large data set (>100 samples)
 
 Finally, the filtered results are described in the right panel. Notice that the app applies a secondary check for empty samples or features after the filtering has been completed. Empty samples and features are automatically removed from the data set. Finally, a preview of the filtered data is shown in a table.
 
-![Figure 8B. Evaluting effectiveness of filter.](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/filterfeature3.png){width=100%}
-![Figure 8C. Preview filtered features](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/filterfeature4.png){width=100%}
+![Figure 8B. Evaluting effectiveness of filter.](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/filterfeature3.png)
+![Figure 8C. Preview filtered features](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/filterfeature4.png)
 
 #### Filter by selection
 Just like filtering samples by selection, you can select which features you want to omit. There are two specific use-cases for when you would want to selectively filter features. The first, is to drop features that have been identified as contaminants in preliminary analysis. The app currently does not include a feature to detect and address contaminants (such as using [Decontam](https://www.bioconductor.org/packages/release/bioc/html/decontam.html)), so any analysis for kit contamination would have to be done outside of OCMSlooksy.
 
 The second reason is if you want to perform specific analysis on a particular subset of features. For example, it may be desirable to omit features that are unclassified at the Kingdom of Phylum level. These features are not biologically informative. As such, you may want to filter out any features that are unclassified at high taxonomic levels.
 
-![Figure 9. Filter features by selection](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/filterfeature5.png){width=100%}
+![Figure 9. Filter features by selection](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/filterfeature5.png)
 
 Another example of performing analysis on a subset of features is to perform downstream analysis on a specific taxonomic group. Such as creating a microbiome profile of only features in the phylum Actinobacteria. You can select all features that are not part of the phylum Actinobacteria, using the column filters to control which rows are shown in the table. Then opt to show the microbiome profile at the genus level. More details on the Microbiome Profile module below.
 
-## Microbiome Profile {#MicrobiomeProfile}
-Visualizing the microbiome profiles of samples or groups of samples is done in the Microbiome Profile analysis task. [Aggregate Features](#aggregate_feature) and [Filter Features](#filter_feature) are required data processing steps before you can move on to create microbiome profiles or visualize profile sparsity.
+## Microbiome Profile
+Visualizing the microbiome profiles of samples or groups of samples is done in the Microbiome Profile analysis task. [Aggregate Features](#aggregate-features) and [Filter Features](#filter-features) are required data processing steps before you can move on to create microbiome profiles or visualize profile sparsity.
 
-![Figure 10A. Microbiome profile analysis](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/microbiomeprofile1.png){width=100%}
+![Figure 10A. Microbiome profile analysis](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/microbiomeprofile1.png)
 
 Next, set the plot parameters and click "Apply changes" to show/update the plot. To view the microbiome profiles on a per-sample basis, set the `x-axis` to "sampleID." Setting the x-axis on a group of samples will show the mean abundance. The `panel_by` parameter allows you to visualize samples/sample groups in separate panels. You have the option to show profiles as relative abundance profiles or as read count abundances using the `y-axis` parameter. Lastly, you can select the taxonomic level used for visualization with `taxonomic level`. Note the taxonomy levels available for visualization is limited by the level used to aggregate features in the data processing step (i.e. you cannot visualize at the ASV level if you aggregated at the genus level).
 
-![Figure 10B. Microbiome profile parameters](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/microbiomeprofile2.png){width=100%}
+![Figure 10B. Microbiome profile parameters](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/microbiomeprofile2.png)
 
 Applying changes will update an abundance table and show interactive plot of the microbiome profiles.
 
-![Figure 11A. Abundance table](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/microbiomeprofile3.png){width=100%}
-![Figure 11B. Microbiome profile plot](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/microbiomeprofile4.png){width=100%}
+![Figure 11A. Abundance table](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/microbiomeprofile3.png)
+![Figure 11B. Microbiome profile plot](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/microbiomeprofile4.png)
 
 ## Profile Sparsity
 Sparse microbiome profiles are commonly observed, particularly in the gut where diversity is high and microbiome members can be rare. In addition to being a descriptive characteristic of the microbiome profiles, sparsity also affects the performance of modelling methods used to identify differentially abundant taxa. The OCMSlooksy app is not currently equipped to apply different modelling methods to address model performance, such as inflated false positives due to high sparsity. Even so, Profile Sparsity provides two figures that illustrate how sparse your microbiome profiles are.
 
 The first is a histogram of the proportion of zeroes observed in a given sample. In Figure 11A, we see that most samples contain 45-75% zeroes, wiith only 1-3 samples in each bin. There are a group of samples that have a very high proportion (>90%) of zeroes; 1 sample with 92%, 5 samples with 93%, and 9 samples with 95% zeroes.
 
-![Figure 11A. Histogram of sample zero content](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/profilesparsity1.png){width=100%}
+![Figure 11A. Histogram of sample zero content](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/profilesparsity1.png)
 
 The second is a presence/absence heatmap showing the presence or absence of a taxon in each sample. Taxonomy level is dictated by the taxonomy level used to aggregate features during the data preparation stage of the analysis task. Absent taxa are coded as 0 (purple) while prsent taxa are coded as 1 (yellow). This highlights the most prevalent taxa in the data set while revealing those that tend to be rare.
 
-![Figure 11B. Histogram of sample zero content](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/profilesparsity2.png){width=100%}
+![Figure 11B. Histogram of sample zero content](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/profilesparsity2.png)
 
-## Alpha-Diversity {#AlphaDiversity}
+## Alpha-Diversity
 Alpha-diversity assesses diversity on a per-sample basis. As such, you can compare samples, or group of samples, based on their alpha-diversity. Four different alpha-diversity metrics are calculated, plus the richness and evenness of each sample. The alpha-diversity metrics were calculated as described in [Jost 2006](https://doi.org/10.1111/j.2006.0030-1299.14714.x) where the different indices are described alongside their nuances and applications. In short, Shannon and Simpson are entropy measures that refer to uncertainty associated with predicting the observed proportional abundances. In other words, how well can you predict the identity of species selected at random. Shannon's D and Inverse Simpson are measures of diversity that reflect the number of species observed weighted by their proportional abundances. Both are derived from their respective entropy measures. The diversity metrics used in this analysis module are calculated as follows:
 
 *Shannon Index: `vegan::diversity(index="shannon")`
@@ -329,21 +329,21 @@ Alpha-diversity assesses diversity on a per-sample basis. As such, you can compa
 
 All six alpha-diversity measures are calculated and displayed in a table
 
-![Figure 12A. Alpha-diversity table.](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/alphadiversity1.png){width=100%}
+![Figure 12A. Alpha-diversity table.](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/alphadiversity1.png)
 
 The alpha-diversity measures are also displayed in graphical form. By default, only evenness, richness and Shannon's D are shown, though others can be selected. The measures can be displayed on a per-sample basis (default) or you can compare groups of samples.
 
-![Figure 12B. Plotting alpha-diversity](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/alphadiversity2.png){width=100%}
+![Figure 12B. Plotting alpha-diversity](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/alphadiversity2.png)
 
 When the groups being compared has enough samples (more than two samples), either a Wilcoxon t-test (comparing two groups) or a Kruskal-Wallis test (comparing more than 2 groups) will be performed, with Benjimani-Hochberg correction for multiple testing applied.
 
-![Figure 12C. Comparing alpha-diversity across sample groups.](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/alphadiversity3.png){width=100%}
+![Figure 12C. Comparing alpha-diversity across sample groups.](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/alphadiversity3.png)
 
 
-## Beta-Diversity {#BetaDiversity}
+## Beta-Diversity
 Beta-diversity describes the microbial ecosystem across samples (as opposed to alpha-diversity which is calculated within one sample at a time). There are several analysis methods and data visualization tools that characterize the beta-diversity of a given set of samples. Within this analysis task, there are four analyses available: Sample Dissimilarity, Principal Coordinate Analysis (PCoA), Principal Component Analysis (PCA), and Permutational Multivariate Analysis of Variance (PERMANOVA). The selection of analyses available to you depends on how the read counts are transformed during the data preparation step.
 
-![Figure 13. Beta-diversity analyses.](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/betadiversity1.png){width=100%}
+![Figure 13. Beta-diversity analyses.](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/betadiversity1.png)
 
 ### Read Count Transformation
 In addition to Aggregate Features and Filter Features, one of the data preparation steps in beta-diversity analysis is normalizing and transforming the read counts. In general normalization refers adjusting for differences in read depth across samples and transformation addresses the compositional nature of sequence counts. Three different methods of normalization/transformation are available:
@@ -360,51 +360,51 @@ In addition to Aggregate Features and Filter Features, one of the data preparati
 
 Once a transformation method has been applied, a table of the normalized/transformed values will be available.
 
-![Figure 14. Preview of log10(percent abundance) transformed counts.](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/transformCount.png){width=100%}
+![Figure 14. Preview of log10(percent abundance) transformed counts.](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/transformCount.png)
 
 ### Sample Dissimilarity
 This analysis measures pairwise sample dissimilarity by Bray-Curtis distance. This analysis is only available with percent abundance transformation.
 
-![Figure 15A. Sample dissimilarity on pairwise samples](screenshots/sampledissimilarity1.png){width=100%}
+![Figure 15A. Sample dissimilarity on pairwise samples](screenshots/sampledissimilarity1.png)
 Sample dissimilarities can also be calculated within sample groups by selecting a metadata variable in the "Compare Sample Groups" parameter. If the selected variable only has one group, then sample dissimilarity is measured for every sample against all other samples. At the same time, you can assess dissimilarity on subsets of the sample by setting the "panel by" parameter.
 
 In the example below, we've compare treatment groups for each host genotype. You can see that the within-group sample dissimilarity of DSS-treated mice is not statistically different than that of the control treatment, and the same trend is observed in both genotypes.
 
-![Figure 15B. Comparing within-group sample dissimilarity across treatment groups, for different genotypes, with statistical testing. Calculated at the genus level.](screenshots/sampledissimilarity2.png){width=100%}
+![Figure 15B. Comparing within-group sample dissimilarity across treatment groups, for different genotypes, with statistical testing. Calculated at the genus level.](screenshots/sampledissimilarity2.png)
 
 As usual, the calculated Bray-Curtis dissimilarity values are displayed in a downloadable table.
 
-![Figure 15C. Bray-Curtis dissimilarity values in downloadable table.](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/sampledissimilarity3.png){width=100%}
+![Figure 15C. Bray-Curtis dissimilarity values in downloadable table.](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/sampledissimilarity3.png)
 
 ### PCoA
 PCoA is a supervised multivariate analysis that depicts sample similarity by calcualting sample distances. Various methods of calculating sample distances are available (manhattan, euclidian, and canberra), though if samples have been normalized to percent abundance in the "Read Count Transformation" step during data preparation, only Bray-Curtis distance distance is available.
 
 To start the PCoA, select the desired distance metric and click "Calculate"
 
-![Figure 16A. PCoA distance methods](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/betadiv-pcoa1.png){width=100%}
+![Figure 16A. PCoA distance methods](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/betadiv-pcoa1.png)
 
 Sample distance matrix is provided as a table.
-![Figure 16B. Sample distances](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/betadiv-pcoa2.png){width=100%}
+![Figure 16B. Sample distances](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/betadiv-pcoa2.png)
 
 The percent variance explained by each principal coordinate (PC) axis is provided in the PCoA Summary. PC1 explains the most variance, with each subsequent PC accounting for smaller additional percent variance. The cumulative explained variance of the PCs are also shown in the summary. In general, during data exploration, it is a good idea to view the PCs up to 80% cumulative explained variance. Though usually just the first two PCs are presented.
 
-![Figure 16C. PCoA summary](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/betadiv-pcoa3.png){width=100%}
+![Figure 16C. PCoA summary](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/betadiv-pcoa3.png)
 
 The PCoA plot is customizable in terms of setting the colour and labelling scheme of the data points. By default, the PCoA displays the first two PCs as they capture the most sample variance, but this is customizable with the PC axis drop-down menu.
 
-![Figure 16D. Customizing the PCoA plot](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/betadiv-pcoa4.png){width=100%}
+![Figure 16D. Customizing the PCoA plot](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/betadiv-pcoa4.png)
 
 Colour, shape, size, and transparency of data points and point labels are extra plot aesthetics you can use to customize the PCoA plot.
 
 To show 95% confidence intervals around sample groups, set the variable of interest as the point colour and have the "Show clusters" tick box checked. The confidence interval and underlying distribution assumption of the confidence interval affect the how the confidence interval is determined. Additionally, the linetype used to draw the ellipse can be customized (solid line, dashed line etc.)
 
-![Figure 16E. Example of customized PCoA plot](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/betadiv-pcoa5.png){width=100%}
+![Figure 16E. Example of customized PCoA plot](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/betadiv-pcoa5.png)
 
 Sometimes, it may be convenient to find out more about a specific sample in the PCoA besides the colour and label annotations. You can select samples on the PCoA plot using the rectangle or lasso selection tool (icons appear when you hover over the top right corner of the interactive plot). The metadata of the selected samples will be shown below the PCoA plot.
 
-In our example below, neither genotype nor treatment group explains the cluster of samples on the right. We highlight those samples, and the metadata table shows that those samples all have "seq_success" of "False". This tells us that those samples are likely outliers in the dataset for technical reasons and can be excluded from the analysis (using the [Filter Samples](#FilterSample) step).
+In our example below, neither genotype nor treatment group explains the cluster of samples on the right. We highlight those samples, and the metadata table shows that those samples all have "seq_success" of "False". This tells us that those samples are likely outliers in the dataset for technical reasons and can be excluded from the analysis (using the [Filter Samples](#filter-samples) step).
 
-![Figure 16F. Interacting with PCoA plot](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/betadiv-pcoa6.png){width=100%}
+![Figure 16F. Interacting with PCoA plot](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/betadiv-pcoa6.png)
 
 ### PCA
 Principal component analysis is a non-supervised multivariate analysis that depicts samples (scores) in a projected space that reflects the variance explained along each principal component, as well as the features (loadings) that contribute to relative sample associations.
@@ -416,10 +416,10 @@ Since features tend to span several orders of magnitude, three scaling options a
 * **pareto scaling** -- adjusted weighting of extreme values (e.g. very high or very low) such that they are more moderate so all features are on the same order of magnitude. This option if only available when no transformation has been applied.
 * **vast scaling** -- placing greater weighting on features that are stable, assuming that highly variable measures are unreliably noisy.
 
-![Figure 17. Scaling parameters in PCA](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/betadiv-pca1.png){width=100%}
+![Figure 17. Scaling parameters in PCA](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/betadiv-pca1.png)
 Once the PCA has been "calculated" a summary of the PCA is provided, showing the proportion of variance explained along each principal component and the cumulative variance explained.
 
-![Figure 18. Summary of PCA](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/betadiv-pca2.png){width=100%}
+![Figure 18. Summary of PCA](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/betadiv-pca2.png)
 Three plotting options are provided for visualizing PCA:
 
 * Score plot -- only shows samples
@@ -431,24 +431,24 @@ Even though the three plots reflect the same underlying PCA, the score and loadi
 Plotting parameters allow you to adjust the colour of data points and their label. Be default, no colour or labelling are assigned, but you can select a variable to colour/label the data points by. The size and transparency of data points/labels can also be customized. Finally, ellipses showing a confidence interval can be applied to scores. Confidence intervals are drawn around the sample groupings defined by sample colours.
 
 #### Score plot
-![Figure 19. Score plot and corresponding plotting parameters](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/betadiv-pca3.png){width=100%}
+![Figure 19. Score plot and corresponding plotting parameters](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/betadiv-pca3.png)
 
 #### Loading plot
-![Figure 20A. Loading plot and corresponding plotting parameters](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/betadiv-pca4.png){width=100%}
+![Figure 20A. Loading plot and corresponding plotting parameters](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/betadiv-pca4.png)
 
-![Figure 20B. Selecting samples in loading plot to metadata corresponding to selected data points](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/betadiv-pca5.png){width=100%}
+![Figure 20B. Selecting samples in loading plot to metadata corresponding to selected data points](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/betadiv-pca5.png)
 
 #### Biplot
-![Figure 21A. Biplot parameters](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/betadiv-pca6.png){width=100%}
+![Figure 21A. Biplot parameters](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/betadiv-pca6.png)
 
-![Figure 21B. PCA Biplot](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/betadiv-pca7.png){width=100%}
+![Figure 21B. PCA Biplot](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/betadiv-pca7.png)
 
 ### PERMANOVA
 Permuntational multivariate analysis of variance is a statistical test that partitions total variation in response to one or more factors. Variance is attributed based on a dissimilarity measure and is similar to that standard ANOVA in that it uses amoung-group sum-of-squares and within-group sum-of-squares to partition total variance. This analysis uses the function [`vegan::adonis2()`]( "https://cran.r-project.org/web/packages/vegan/vegan.pdf") to perform the PERMANOVA.
 
 This analysis can be applied to complex experimental designs, modeling main effects, hierarchical structures, and experiment design blocks. You can build your model by dragging variables (obtained from the metadata table) into the box on the right side.
 
-![Figure 22A PERMANOVA building linear model based on experiment design](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/betadiv-permanova1.png){width=100%}
+![Figure 22A PERMANOVA building linear model based on experiment design](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/betadiv-permanova1.png)
 
 The order of variables in the right-side box dictates the order by which the PERMANOVA will attribute sources of variation. Terms are tested sequentially such that the test will try to explain as much variance as possible to the first term, and the second term will be explained with the remaining unexplained variance.
 
@@ -456,47 +456,47 @@ In the example below, the Treatment and Genotype variables are included in the P
 
 Statistical significance of each term is also assessed, showing the F-statistic and corresponding p-value. In our example, neither terms are statistically significant (p < 0.05).
 
-![Figure 22B. PERMONOVA with two experiment factors.](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/betadiv-permanova2.png){width=100%}
+![Figure 22B. PERMONOVA with two experiment factors.](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/betadiv-permanova2.png)
 
 We could also assess the effect of Treatment in each Genotype independently by setting Genotype as the experiment design block using the "Stratify by" parameter.
-![Figure 22C. PERMANOVA stratified by experiment design block.](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/betadiv-permanova3.png){width=100%}
+![Figure 22C. PERMANOVA stratified by experiment design block.](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/betadiv-permanova3.png)
 
 Currently, the app does not allow for experiment designs that include interaction terms or evaluating terms as random effects.
 
-## Differential Abundance {#DiffAbund}
+## Differential Abundance
 
 The Differential Abundance analysis module uses the R package [`DESeq2`](https://bioconductor.org/packages/release/bioc/html/DESeq2.html) to identify features that are differentially abundant between two groups. DESeq2 normalises counts by dividing read count by the geometric mean of that taxon across all samples. Normalised counts are then transformed by `log2` . `DESeq2` assess differential abundance using negative binomial generalized linear models and tests model fit with the Wald test. Details on DESeq2 can be found in the [package vignette](https://www.bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.html).
 
-![Figure 23A. Differential Abundance wit DESeq2](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/diffabund1.png){width=100%}
+![Figure 23A. Differential Abundance wit DESeq2](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/diffabund1.png)
 
 To get started, choose the experiment factor (e.g. observational variable) that you want to compare, then choose the two groups to compare. Groups must have at least two samples. In the example, we chose Treatment as the observational variable so we can compare samples in the DSS treatment group against samples in the water (control) group.
 
 Click "Compare Groups" to start the analysis. This may take a couple minutes, depending on how large your dataset is. Once the calculation is complete, a summary of the analysis is shown, as well as a table listing the fold change (log2FoldChange) between the two groups, the standard error of the fold change (lfcSE), test statistics, p-values, and adjusted p-values (adjusted using Benjimani-Hochberg method).
 
-![Figure 23B. Differential abundange results table.](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/diffabund2.png){width=100%}
+![Figure 23B. Differential abundange results table.](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/diffabund2.png)
 
 
 ### Differential abundance with covariates and interaction term
 
 There is also an option to include a co-variate and whether or not the interaction between the two variables should be included in the analysis. For example, in addition to assessing Treatment, we can include Genotype as a second term in the model. Including two terms means that two contrasts will be assessed: control treatment (water) vs. DSS treatment, and wildtype genotype vs. MMP.9.KO genotype. Lastly, if we include the interaction between the two variates as a third term, a third contrast will be assessed: change in genotype (WT vs MPP.9.KO) vs change in treatment (water vs DSS). The notation of the interaction contrast is `GenotypeWT.Treatmentwater`
 
-![Figure 24A. Including co-variate and interaction term in DESeq analysis](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/diffabund3.png){width=100%}
+![Figure 24A. Including co-variate and interaction term in DESeq analysis](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/diffabund3.png)
 
-![Figure 24B. Model design of two-factor, two-level, with interaction term.](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/diffabund4.png){width=100%}
+![Figure 24B. Model design of two-factor, two-level, with interaction term.](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/diffabund4.png)
 
 ### Visualizing differential abundance
 
 The results from differential abundance analysis are visualized as a volcano plot and as a dot plot of the log2-fold change. Significance and fold-change thresholds are set in the panel on the left. Data points on the volcano plot can be selected to show their abundance in each group. Abundance is shown as regularized log-transformed count. To clear your selection, double-click anywhere in the volcano plot area.
 
-![Figure 25A. Volcano plot and cut-off thresholds.](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/diffabund5.png){width=100%}
+![Figure 25A. Volcano plot and cut-off thresholds.](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/diffabund5.png)
 
-![Figure 25B. Showing abundance of significant taxa.](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/diffabund6.png){width=100%}
+![Figure 25B. Showing abundance of significant taxa.](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/diffabund6.png)
 
 The log2-fold change plot only show taxa that are significant (as set by p-value and fold-change cut-offs).
 
-![Figure 25C. Log2-fold change.](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/diffabund7.png){width=100%}
+![Figure 25C. Log2-fold change.](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/diffabund7.png)
 
-## Pairwise Feature Comparison {#FeatureCompare}
+## Pairwise Feature Comparison
 This analysis module performs pair-wise feature analysis, where the correlation of a pair of features are assessed. Rather than using a correlation measure, like Spearman's correlation, the relationship between two features are assessed as a ratio. In other words, features are assessed based on how proportional they are to each other. The metric used is the proportionality index, rho (\u03C1), which ranges from -1 to 1. More extreme rho values indicate a stronger association.
 
 Proportionality is calculated on CLR-transformed counts. Please note that the CLR-transformation applied does not impute zeroes. Rather, all zero counts are replaced with 1, and then CLR-transformed. This is different than CLR-transformation performed by ALDEx2 applied elsewhere in the app, which imputes zero values from Monte-Carlo sampling of a Dirichlet distribution. Please take caution that spurious correlations may occur with zero counts if your dataset is sparse (high proportion of zeros).
@@ -505,25 +505,25 @@ The proportionality analysis may take several minutes, particularly for data set
 
 Once rho values have been calculated, a false discovery rate (FDR) table is displayed to help you choose an appropriate rho cut-off. This table shows the FDR expected at different rho cut-offs. Typically, you want to limit your FDR to less than 0.05. Empirically, for 16S, rho of 0.6 is a good starting place. We can see in our example below that at rho > |0.65| we can expect a FDR of 0.01.
 
-![Figure 26. FDR table for choosing a rho cut-off](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshot/propr1.png){width=100%}
+![Figure 26. FDR table for choosing a rho cut-off](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshot/propr1.png)
 
 In addition to the FDR table, a summary of rho values is shown in the form of a histogram is given to help you limit the number of features pairs to visualize. You can choose to show features inside the range (weak associations) or outside the range (strong associations).
 
-![Figure 27A. Summary of rho values](screenshots/propr2.png){width=100%}
+![Figure 27A. Summary of rho values](screenshots/propr2.png)
 
 After you click "Show feature pairs" summary of the selected features are shown: a histogram to display of the distribution of feature-pair relationships and the quartile breakdown of the rho distribution.
 
-![Figure 27B. Summary of filtered rho values](screenshots/propr3.png){width=100%}
+![Figure 27B. Summary of filtered rho values](screenshots/propr3.png)
 
 A proportionality matrix displays those feature pairs, with options to adjusted the linkage and distance methods that determine how features are clustered.
 
-![Figure 28. Proportionality matrix](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/propr4.png){width=100%}
-![](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/propr5.png){width=100%}
+![Figure 28. Proportionality matrix](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/propr4.png)
+![](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/propr5.png)
 
 You can also visualize specific feature pairs by selecting them from a searchable table. Selected features are shown as their CLR-transformed counts either as a feature pair, with one feature 1 on the x-axis and feature 2 on the y-axis, or the feature pair is shown according to an experiment variable.
 
-![Figure 29. Searchable table to select feature pairs to visualize](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/propr6.png){width=100%}
+![Figure 29. Searchable table to select feature pairs to visualize](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/propr6.png)
 
-![Figure 30A. Selected feature pairs shown relative to each other](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/propr7.png){width=100%}
+![Figure 30A. Selected feature pairs shown relative to each other](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/propr7.png)
 
-![Figure 30B. Selected feature pairs within contect of experiment variable](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/propr8.png){width=100%}
+![Figure 30B. Selected feature pairs within contect of experiment variable](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/propr8.png)
