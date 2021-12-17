@@ -187,11 +187,11 @@ All plots have a save icon (<img src="img/save-solid.svg" width="15" height="15"
 
 ![Figure 2B. Saving plots](https://github.com/OxfordCMS/OCMSlooksy/blob/main/vignettes/screenshots/saveplot.png)
 
-* "Original plot" downloads the static figure as a .png file. Note this defaults to 5in x 7in so large figures may looked squished
+* "Image (png)" downloads the static figure as a .png file. Note this defaults to 5in x 7in so large figures may looked squished
+* "Image (pdf)" downloads the static figure as a .pdf file. 
 * "Interactive plot" downloads the interactive figure as a .html file.
 * "Plot data" downloads the data used to generate the plot as a .csv file. This may be useful if you wish to recreate the plot yourself in R or using other software.
-* "RDS" downloads the plot as an R object in the form of an .RDS file. In most cases, this is a `ggplot` object, while heatmaps are saved as an object of class `heatmapr` from the R package `heatmaply`. This is is useful if you wish to modify the plot in R.
-* "All" downloads "Original plot," "Interactive Plot," "Plot data," and "RDS" in a .zip file.
+* "All" downloads "Image (png)," "Image (pdf)," "Interactive Plot," and "Plot data" in a .zip file.
 
 Note: Given constraints with the `heatmaply` package used to generate interactive heatmaps, you cannot download heatmaps shown in the app as static figures. You can, however, take advantage of the `plotly` functions that appear in the top right corner when you hover over a figure. More details on this in the ["Interactive Plots"](#interactiveplots) section.
 
